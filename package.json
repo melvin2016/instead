@@ -6,7 +6,8 @@
   "author": "MELVIN GEORGE",
   "license": "MIT",
   "scripts": {
-    "start": "node src/index.ts"
+    "start": "node src/index.ts",
+    "schema": "node scripts/generate-schema.ts"
   },
   "dependencies": {
     "jsonpath": "^1.3.0",

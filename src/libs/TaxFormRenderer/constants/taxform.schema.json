@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "form": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "taxYear": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "taxYear"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "dataSource": {
+            "type": "string",
+            "description": "A valid JSONPath should be provided as string to correctly fetch data"
+          },
+          "fontSize": {
+            "default": 16,
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fontFamily": {
+            "default": "Helvetica",
+            "type": "string",
+            "enum": [
+              "Helvetica",
+              "Courier",
+              "TimesRoman"
+            ]
+          },
+          "color": {
+            "default": {
+              "r": 0,
+              "g": 0,
+              "b": 1
+            },
+            "type": "object",
+            "properties": {
+              "r": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "g": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "b": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "r",
+              "g",
+              "b"
+            ],
+            "additionalProperties": false
+          },
+          "alignment": {
+            "default": "left",
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "x",
+          "y",
+          "page",
+          "width",
+          "height",
+          "dataSource"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "form",
+    "annotations"
+  ],
+  "additionalProperties": false
+}
