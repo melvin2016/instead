@@ -1,8 +1,8 @@
 {
   "type": "module",
-  "name": "instead",
+  "name": "instead-technical-test-submission-engineer-melvin-george",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "src/index.ts",
   "author": "MELVIN GEORGE",
   "license": "MIT",
   "scripts": {
