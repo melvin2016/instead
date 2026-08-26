@@ -7,10 +7,16 @@ const renderForm1040 = async () => {
     const formPath = "./forms/f1040/form.pdf";
     const formOutputPath = "./forms/f1040/form_output.pdf";
 
-    const tax = new Renderer(f1040Data, f1040Spec); // creates a tax form renderer
+    const taxFormRenderer = new Renderer(f1040Data, f1040Spec);
+    // cehck for any errors
+    if (!taxFormRenderer.isValid()) {
+        console.log("Few errors: ", taxFormRenderer.errors)
+    }
+
+
     const form1040 = await fs.readFile(new URL(formPath, import.meta.url)); // read tax form
-    await tax.setPdf(form1040); // sets the pdf bytes
-    const renderedBytes = await tax.render();
+    await taxFormRenderer.setPdf(form1040); // sets the pdf bytes
+    const renderedBytes = await taxFormRenderer.render();
 
     // save the rendered pdf
     if (!renderedBytes) {

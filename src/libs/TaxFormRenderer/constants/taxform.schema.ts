@@ -8,6 +8,16 @@ const AnnotationSchema = z.object({
   width: z.number().gt(0),
   height: z.number().gt(0),
   dataSource: z.string(),
+  fontSize: z.number().gt(0).optional(),
+  fontFamily: z.enum(["Helvetica", "Courier", "TimesRoman"]).optional(),
+  color: z
+    .object({
+      r: z.number().min(0).max(1),
+      g: z.number().min(0).max(1),
+      b: z.number().min(0).max(1),
+    })
+    .optional(),
+  alignment: z.enum(["left", "center", "right"]).optional(),
 });
 
 export const TaxFormSchema = z.object({

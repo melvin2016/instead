@@ -14,6 +14,10 @@ export default {
             width: 88,
             height: 14,
             dataSource: "$.taxpayer.firstName",
+            fontSize: 10,
+            fontFamily: "Helvetica",
+            alignment: "right",
+            color: { r: 1, g: 0, b: 0 }
         },
         {
             id: "lastName",
@@ -23,6 +27,10 @@ export default {
             width: 115,
             height: 15,
             dataSource: "$.taxpayer.lastName",
+            fontSize: 10,
+            fontFamily: "Courier",
+            alignment: "left",
+            color: { r: 0, g: 1, b: 0 }
         },
         {
             id: "income",
@@ -32,6 +40,10 @@ export default {
             width: 68,
             height: 10,
             dataSource: "$.computed.totalIncome",
+            fontSize: 9,
+            fontFamily: "TimesRoman",
+            alignment: "center",
+            color: { r: 0.6, g: 0.9, b: 0 }
         },
     ],
 } satisfies TaxForm;
