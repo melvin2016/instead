@@ -16,11 +16,9 @@ export const TaxFormSchema = z.object({
     taxYear: z.number().int(),
   }),
 
-  annotations: z
-    .array(AnnotationSchema)
-    .min(1),
+  annotations: z.array(AnnotationSchema).min(1),
 });
 
 export type TaxForm = z.infer<typeof TaxFormSchema>;
 export type Annotation = z.infer<typeof AnnotationSchema>;
-export const JsonSchema = z.toJSONSchema(TaxFormSchema)
+export const JsonSchema = z.toJSONSchema(TaxFormSchema);
