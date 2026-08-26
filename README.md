@@ -163,12 +163,6 @@ src/
 ## Future Enhancements
 
 - **Checkbox / boolean fields**: A `type` field (`"text"`, `"checkbox"`, `"date"`, `"currency"`) that changes rendering behavior (draw a checkmark vs. text)
-- **Computed fields**: Expressions like `"dataSource": "= $.taxpayer.wages + $.taxpayer.interestIncome"` that calculate values on the fly
-- **Conditional visibility**: Show/hide annotations based on other field values (e.g., only show Schedule C fields if self-employed)
-- **Custom font embedding**: Allow TTF/OTF fonts for exact IRS form matching
-- **Multi-form references**: Cross-form data flow (W-2 → 1040 line 1a)
-- **Field-level validation**: Format masks (SSN: `###-##-####`), max length, numeric bounds
-- **Overflow handling**: Auto-shrink font size if text exceeds the bounding box width
 
 ---
 
